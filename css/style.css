@@ -635,5 +635,3 @@ html.web {
 html.web button:focus-visible, html.web summary:focus-visible { outline-color: var(--text); }
 html.web .homepin path { fill: var(--text); stroke: #fff; }
 html.web .homepin text { fill: var(--text); stroke: #fff; }
-html.web .avatar { color: var(--text); }
-html.web .avatar svg { stroke: var(--text); }
