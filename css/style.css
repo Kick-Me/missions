@@ -66,6 +66,10 @@ button:focus-visible, summary:focus-visible { outline: .25rem solid #fff; outlin
 .bar-btn:active, .btn:active, .tile:active, .card:active, .chip:active { transform: scale(.97); }
 body.is-home #bar { display: none; }
 
+/* home version only: link back to the church website */
+#site-back { display: flex; align-items: center; gap: .5rem; padding: .7rem 1.5rem; background: var(--gold); color: var(--gold-ink); text-decoration: none; font-size: 1.05rem; font-weight: 700; letter-spacing: .02em; flex: none; }
+#site-back svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+#site-back:hover, #site-back:focus-visible { text-decoration: underline; }
 #view { flex: 1; min-height: 0; position: relative; }
 .screen { position: absolute; inset: 0; padding: 2rem 2rem 2rem 2.8rem; /* clear of the accessibility tab on the left edge */ overflow-y: auto; animation: fade .28s ease-out;
   scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
@@ -608,3 +612,28 @@ html.big .pgroups { --prow: 15.5rem; }
 .sentcard .passed { font-style: italic; margin-top: .15rem; }
 .sentitem { display: flex; flex-direction: column; gap: .5rem; }
 .sentnote { color: var(--gold-text); font-weight: 700; font-size: 1.05rem; padding-left: 1.3rem; }
+
+/* ---------- home version (on the church website): the website's own light colors ----------
+   Only the home version sets html.web, so the wall at church keeps its dark look. */
+html.web {
+  --bg: #ffffff;
+  --bg2: #ecf0f1;
+  --panel: #f4f6f7;
+  --panel2: #e4eaec;
+  --line: rgba(32, 35, 63, .14);
+  --text: #20233f;
+  --muted: #4c5758;
+  --gold: #e07b2e;       /* the website's orange */
+  --gold-text: #a94c0c;  /* orange dark enough to read on white */
+  --gold-ink: #20233f;
+  --teal: #2c6663;
+  --us-pin: #20233f;
+  --land: #d9e2e5;
+  --land-on: #9cc3c0;
+  color-scheme: light;
+}
+html.web button:focus-visible, html.web summary:focus-visible { outline-color: var(--text); }
+html.web .homepin path { fill: var(--text); stroke: #fff; }
+html.web .homepin text { fill: var(--text); stroke: #fff; }
+html.web .avatar { color: var(--text); }
+html.web .avatar svg { stroke: var(--text); }

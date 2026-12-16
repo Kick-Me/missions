@@ -3,7 +3,7 @@ window.MISSIONS_DATA = {
   "church": {
     "name": "New Life Church",
     "tagline": "Missions Wall",
-    "logo": "assets/logo-dark.png",
+    "logo": "assets/logo.png",
     "logoOnLight": "assets/logo.png",
     "logoPlaque": false,
     "homeLabel": "Polson, Montana",
@@ -21,7 +21,8 @@ window.MISSIONS_DATA = {
     "featured": "",
     "featuredLabel": "Missionary of the month",
     "showSampleNotice": false,
-    "web": true
+    "web": true,
+    "websiteUrl": "https://www.newlifepolson.com/"
   },
   "verses": [
     {

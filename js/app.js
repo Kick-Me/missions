@@ -1692,7 +1692,19 @@
   document.title = (C.web ? 'Our Missionaries | ' : '') + fullName();
   // showAttract draws the home screen underneath, so it's only drawn here when there is no welcome screen
   // the home version (C.web, on the church website) opens straight to the home screen and never goes back to the welcome screen by itself
-  if (C.web) go('home');
+  if (C.web) {
+    document.documentElement.classList.add('web');   // the website's light colors (css: html.web)
+    // a strip across the top that takes people back to the church's own website (Pastor Chriss's ask)
+    var site = String(C.websiteUrl || '').trim() || (function () { try { return new URL(C.givingUrl).origin + '/'; } catch (e) { return ''; } })();
+    // inside the church's phone app (the app's link adds ?app=1) the app has its own back button, so no strip
+    if (site && !/[?&]app=1/.test(location.search)) {
+      var strip = document.createElement('a');
+      strip.id = 'site-back'; strip.href = site; strip.target = '_top';
+      strip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back to the ' + esc(C.name || 'church') + ' website</span>';
+      document.getElementById('app').insertBefore(strip, document.getElementById('app').firstChild);
+    }
+    go('home');
+  }
   else if (!C.name || /[?&]attract=0/.test(location.search)) { go('home'); poke(); } else { showAttract(); poke(); }
   started = true;
 
