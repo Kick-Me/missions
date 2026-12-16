@@ -84,5 +84,22 @@ window.MISSIONS_UPDATES = {
         }
       ]
     }
-  ]
+  ],
+  "agwmPrayer": {
+    "date": "2026-12-16",
+    "title": "Carrying the Gospel Home",
+    "summary": [
+      "International churches in Europe are full of students and families from places where hardly anyone has heard about Jesus. When they meet Jesus there, they can carry the gospel home.",
+      "Mei* is a university student from China. At an international church in Italy led by AG World Missions missionaries, she has learned to share her testimony, and she is excited to take the gospel home to her family.",
+      "*AGWM changed her name for her safety."
+    ],
+    "prayer": [
+      "Mei, as she gets ready to go home to China, for boldness and wisdom as she shares her testimony with her family",
+      "The young adults at this church in Italy as they learn to share their faith",
+      "International students in Europe from unreached people groups, that God would lead them to believers who will introduce them to Jesus",
+      "Missionaries leading international churches across Europe, that their churches would train believers and send them out"
+    ],
+    "link": "https://agwm.org/pray",
+    "source": "AG World Missions prayer email, December 16, 2026"
+  }
 };

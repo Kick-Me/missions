@@ -171,6 +171,12 @@
   for (var uk in updatesBy) updatesBy[uk].sort(newest);
   function longDate(d) { var p = d.split('-'); return MONTHS[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; }
   function daysOld(d) { return (Date.now() - new Date(d + 'T12:00:00').getTime()) / 864e5; }
+  // AG World Missions' prayer email, summarized (Pastor Chriss's ask, December 16, 2026). Kept up by the daily email
+  // check in data/updates.js; it stops showing once it's two months old so the wall never shows a stale one.
+  function agwm() {
+    var a = (window.MISSIONS_UPDATES || {}).agwmPrayer;
+    return a && a.title && a.date && daysOld(a.date) <= 60 && arr(a.prayer).length ? a : null;
+  }
   function latest(m) { return (updatesBy[m.id] || [])[0]; }
   // prayer requests: the newest newsletter's, if it had any; otherwise the ones in missionaries.js
   function prayerFor(m) { var u = latest(m); return u && arr(u.prayer).length ? arr(u.prayer) : arr(m.prayer); }
@@ -419,7 +425,23 @@
       '<div class="panel" style="margin-top:1.4rem"><div class="eyebrow">Pray for</div><ul class="prayer-list">' +
       prayPoints(m).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="row">' + prayBtn(m) + '<button class="btn" data-act="nextpray">Pray for someone else ›</button></div>' +
-      '<p class="tally" id="ptally" style="margin-top:1.2rem">' + tallyText(m) + '</p></div></div></div>';
+      '<p class="tally" id="ptally" style="margin-top:1.2rem">' + tallyText(m) + '</p>' +
+      (agwm() ? '<button class="panel agwm-link" data-go="agwm"><div class="eyebrow">Pray with AG World Missions</div><h3>' + esc(agwm().title) + '</h3><span class="cta">Pray for the nations \u203a</span></button>' : '') +
+      '</div></div></div>';
+  };
+
+  // ---------- pray with AG World Missions ----------
+  TITLES.agwm = 'Pray with AGWM';
+  screens.agwm = function () {
+    var a = agwm();
+    if (!a) return '<div class="screen"><p>Nothing here right now.</p></div>';
+    var link = String(a.link || '').trim();
+    return '<div class="screen"><div class="cols agwm"><div><div class="eyebrow">Pray with AG World Missions \u00b7 ' + esc(longDate(a.date)) + '</div><h2>' + esc(a.title) + '</h2>' +
+      arr(a.summary).map(function (t, i) { return '<p class="big' + (i ? ' muted' : '') + '">' + esc(t) + '</p>'; }).join('') +
+      '<div class="panel"><div class="eyebrow">Pray for</div><ul class="prayer-list">' + arr(a.prayer).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
+      '</div><div class="panel give-qr">' + (link ? '<div class="eyebrow">Read more</div>' + (C.web ? webBtn(link, 'Read more at AGWM') : qr(link) + '<p>Point your phone camera at the code to read more and get AGWM\u2019s prayer email.</p><p class="muted">' + esc(prettyUrl(link)) + '</p>') : '') +
+      '<button class="btn" data-go="pray">Pray for our missionaries \u203a</button><p class="src">Summarized from AG World Missions\u2019 prayer email.</p></div>' +
+      '</div></div>';
   };
 
   // ---------- give ----------
@@ -1491,6 +1513,7 @@
     extras.push({ kind: 'stats' });
     if (verseList().length) extras.push({ kind: 'verse' });
     if (birthdaysThisMonth().length) extras.push({ kind: 'bdays' });
+    if (agwm()) extras.push({ kind: 'agwm' });
     photos.forEach(function (p) { extras.push({ kind: 'photo', photo: p }); });
     slides = [];
     main.forEach(function (sl, i) {
@@ -1532,6 +1555,7 @@
         '<div class="church">News from the field \u00b7 ' + esc(longDate(latest(m).date)) + '</div><h2>' + esc(latest(m).title) + '</h2>' + spot;
     }
     else if (s.kind === 'pray') body = '<div class="apray" data-spot="' + esc(m.id) + '">' + avatar(m) + '</div><h2>Pray today for <span class="spot-name" data-spot="' + esc(m.id) + '">' + esc(m.name) + '</span>.</h2><ul class="aprayer">' + prayerFor(m).slice(0, 2).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    else if (s.kind === 'agwm' && agwm()) body = '<div class="church">Pray with AG World Missions</div><h2>' + esc(agwm().title) + '</h2><ul class="aprayer">' + arr(agwm().prayer).slice(0, 2).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
     else if (s.kind === 'photo') body = '<figure class="aphoto"><img src="' + esc(s.photo.src) + '" alt="" onerror="this.parentNode.remove()"><figcaption>' + esc(s.photo.caption || '') + '</figcaption></figure>';
     else if (s.kind === 'visit' && vi) body = '<div class="church">Come meet them</div><h2>' + esc(visitLine(vi)) + '</h2>' + spot + (vi.note ? '<p class="anote">' + esc(vi.note) + '</p>' : '');
     else if (s.kind === 'visit') body = '<h2>Meet our missionaries.</h2>' + spot;
