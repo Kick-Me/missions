@@ -1,6 +1,42 @@
 window.MISSIONS_UPDATES = {
-  "generated": "2026-12-09",
+  "generated": "2026-12-19",
   "updates": [
+    {
+      "id": "erickson-2026-12-19",
+      "missionary": "erickson",
+      "date": "2026-12-19",
+      "title": "24 Years on Birch Hill",
+      "body": [
+        "Mark and Hannele are celebrating about 24 years since they started the Koivumäki (Birch Hill) mission base in Finland, where they have been discipling young people to go and share Jesus all over the world. It has also been about 50 years since God first called Mark to preach the Good News.",
+        "Since Hannele’s two strokes this year, Mark hasn’t traveled as much, but he now speaks all over Finland and the world by Zoom. When he spoke to worship leaders from across Finland about God restoring the hearts of fathers and children (Malachi 4:6), one leader reached out to her daughter after four years of silence.",
+        "Their village Christmas party had a full house, and an 81-year-old neighbor shared how, after the war, everyone trusted God because there was no one else to turn to."
+      ],
+      "prayer": [
+        "Healing and restoration for broken families this Christmas and in 2027",
+        "Mark as he speaks and teaches across Finland and the world by Zoom",
+        "Hannele’s continued recovery after her strokes",
+        "The young people discipled at Birch Hill as they share Jesus around the world"
+      ],
+      "letter": [
+        "Dear friends and family,",
+        "Thank you so much for your prayers and support this year. Last night I woke up wondering what I should say to all our neighbors and staff this year at our Christmas party today.",
+        "Then I realized it was about 24 years ago that we started this mission base called Koivumäki (Birch Hill)! I was reminded that it was about 50 years ago that God called me to go into all the world and preach the Good News. The last 24 years we have been discipling the young people from this “Birch Hill” to go and do the same all over the world. We have seen and heard the testimonies of how Jesus is moving through these young people to save and heal so many.",
+        "Since Hannele’s two strokes this year, I have not been traveling so much speaking far away. Thank God for Zoom! Now I am able to speak all over Finland and the world from my own home. The last message I was asked to speak was to all the worship leaders from all over Finland. I spoke from Malachi 4:5-6.",
+        "I said to these worship leaders that some fathers have not talked to their children for years. Later I got a report back that one of these leaders had not talked with her daughter for 4 years.",
+        "It is so on God’s heart to heal the brokenhearted, to restore the broken families. Christmas is that one time of the year when families come together and spend time together to celebrate. Let this Christmas bring Glory to God in the Highest and Peace to families on earth. May we see Christ’s Love break down the walls of bitterness and hate. Let 2027 be a year of healing and restoration.",
+        "# P.S.",
+        "In the village Christmas party in Koivumäki we had a full house. An 81 year old lady was telling about how it was in the old times at Christmas. But she also told how after the war people were so poor. And she said: All the people trusted God; there was no one else to turn to.",
+        "Those stories really touched us. They made us more humble to think about people who have lived before us and what they have gone through, and also so grateful.",
+        "With love and prayers,",
+        "Mark and Hannele"
+      ],
+      "photos": [
+        {
+          "src": "photos/updates/erickson-2026-12-19-1.jpg",
+          "caption": "A full house at the Koivumäki village Christmas party"
+        }
+      ]
+    },
     {
       "id": "1a25cb0ad60d19a7",
       "missionary": "stewart",
