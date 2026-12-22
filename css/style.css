@@ -643,3 +643,90 @@ html.web {
 html.web button:focus-visible, html.web summary:focus-visible { outline-color: var(--text); }
 html.web .homepin path { fill: var(--text); stroke: #fff; }
 html.web .homepin text { fill: var(--text); stroke: #fff; }
+
+/* The wall's sizes follow the size of the TV. On a phone or a small window that made the words far too
+   small to read, so the home version never goes below a readable size, and pages that no longer fit scroll. */
+html.web { font-size: max(calc(13px * var(--scale)), calc(min(1.85vh, 1.042vw) * var(--scale))); }
+html.web .screen { touch-action: pan-y pinch-zoom; }
+html.web .home .logo, html.web .home .hero > .eyebrow { touch-action: auto; }
+html.web .home { height: auto; min-height: 100%; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+html.web .tiles { grid-template-rows: none; grid-auto-rows: minmax(13rem, 1fr); }
+html.web .week .eyebrow { white-space: normal; }
+html.web .ptiles { grid-auto-rows: minmax(var(--prow), auto); }
+html.web .btn { padding-top: .6rem; padding-bottom: .6rem; text-align: center; overflow-wrap: anywhere; max-width: 100%; }
+@media (orientation: portrait) {
+  html.web { font-size: max(calc(13px * var(--scale)), calc(min(1.85vw, 1.042vh) * var(--scale))); }
+}
+/* a phone turned sideways, or a small window */
+@media (max-width: 1000px) {
+  html.web .legend { display: none; }
+  html.web .cardhint svg { flex: none; }
+  html.web #more { display: none; } /* it covered the words on a phone, and everyone knows to slide a phone */
+}
+@media (max-width: 1000px) and (orientation: landscape) {
+  html.web .home { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  html.web .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(15.5rem, auto); }
+}
+@media (orientation: portrait) {
+  html.web .home, html.web .profile, html.web .pray, html.web .cols, html.web .kids { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  html.web .home, html.web .profile, html.web .pray, html.web .cols, html.web .kids { grid-template-columns: minmax(0, 1fr); }
+  html.web .pside { grid-template-columns: minmax(0, 1fr); }
+  html.web .screen { padding: 1.4rem 1.2rem 5rem 1.8rem; }
+  html.web #bar { gap: .6rem; padding: .7rem 1rem; min-height: 4.6rem; }
+  html.web .bar-btn { width: 3.4rem; height: 3.4rem; padding: 0; justify-content: center; flex: none; }
+  html.web .bar-btn span { display: none; } /* the arrow and the house say it; screen readers still hear Back and Home */
+  html.web #bar-title { font-size: 1.6rem; }
+  html.web #a11y { width: 1.4rem; height: 5rem; }
+  html.web #a11y::after { content: ""; position: absolute; inset: 0 -1rem 0 0; } /* easier to touch than it looks */
+  html.web #a11y svg { width: 1.2rem; height: 1.2rem; }
+
+  html.web .home { gap: 1.6rem; }
+  html.web .hero h2 { font-size: 2.5rem; }
+  html.web .logo img { height: 5rem; }
+  html.web .week { padding: 1.3rem; gap: 1.1rem; }
+  html.web .week .avatar { width: 5rem; height: 5rem; }
+  html.web .week h3 { font-size: 1.45rem; }
+  html.web .week .teaser { -webkit-line-clamp: 2; }
+  html.web .tiles { gap: 1rem; grid-auto-rows: minmax(13.4rem, auto); }
+
+  html.web .tile .ico { flex: none; }
+  html.web .home .tile { min-height: 14.8rem; }
+  html.web .tile .mascot { height: 46%; top: .8rem; right: .8rem; transform: none; } /* above the words, not over them */
+
+  html.web .grid, html.web .sentgrid, html.web .cards4, html.web .pmiss.many .cards { grid-template-columns: minmax(0, 1fr); }
+  html.web .gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+  html.web .ptiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html.web .profile .avatar { width: 10rem; height: 10rem; font-size: 3.6rem; }
+  html.web .profile h2, html.web .pray h2, html.web .cols h2, html.web .story h2, html.web .agwm h2 { font-size: 2.2rem; }
+  html.web .lhead h2, html.web .pcardbig h2, html.web .kq h2 { font-size: 1.9rem; }
+  html.web .profile .eyebrow, html.web .pray .eyebrow { letter-spacing: .08em; }
+  html.web .pray { gap: 1.4rem; min-height: 0; }
+  html.web .pray .avatar { width: 11rem; height: 11rem; font-size: 4rem; }
+  html.web .lhead { gap: 1.1rem; }
+  html.web .lhead .avatar { width: 5rem; height: 5rem; font-size: 1.8rem; }
+  html.web .panel { padding: 1.4rem; }
+  html.web .pcard { padding: .8rem; }
+  html.web .plogo-box.big { height: 8rem; }
+  html.web .plogo-box.big .plogo { min-width: 0; }
+  html.web .pcardbig { padding: 1.6rem 1.4rem; }
+  html.web .pc-head { gap: 1.1rem; }
+  html.web .pc-head .avatar { width: 6rem; height: 6rem; font-size: 2.2rem; }
+
+  html.web .kids { gap: 1.6rem; min-height: 0; }
+  html.web .kq .avatar { width: 9rem; height: 9rem; font-size: 3.2rem; }
+  html.web .kmascot, html.web .kmascot.big { height: 9rem; }
+  html.web .kchoice { min-height: 5rem; font-size: 1.6rem; }
+  html.web .klet, html.web .klet > div { width: 100%; }
+  html.web .klet > div { gap: .3rem; }
+  html.web .klet button { width: calc((100% - 2.7rem) / 10); font-size: 1.4rem; }
+  html.web .klet .wide { width: 18%; }
+  html.web .board li { font-size: 1.4rem; }
+
+  html.web .map-chips { top: 1rem; left: 1rem; right: 1rem; gap: .5rem; }
+  html.web .map-chips .chip { min-height: 2.9rem; padding: 0 1rem; }
+  html.web .zoom { flex-direction: row; top: auto; left: auto; right: 1rem; bottom: calc(33% + 1.6rem); }
+  html.web .map-panel { left: 1rem; right: 1rem; bottom: 1rem; width: auto; max-height: 33%; }
+  html.web .homepin text { font-size: 16px; }
+}

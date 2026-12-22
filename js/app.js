@@ -233,11 +233,11 @@
 
   function go(name, param, isBack) {
     if (cleanup) { cleanup(); cleanup = null; }
-    var top = stack[stack.length - 1];
+    var top = stack[stack.length - 1], fresh = !current;
     if (name === 'home') stack = [];
     // going to the page just behind this one ("Back to the Smiths" on their letter) counts as going back,
     // so moving between two pages never piles up Back steps
-    else if (!isBack && top && top.name === name && top.param === param) stack.pop();
+    else if (!isBack && top && top.name === name && top.param === param) { if (C.web) return back(); stack.pop(); }
     else if (!isBack && current) stack.push(current);
     current = { name: name, param: param };
     document.body.classList.toggle('is-home', name === 'home');
@@ -247,7 +247,22 @@
     view.innerHTML = screens[name](param);
     if (mounts[name]) cleanup = mounts[name](param) || null;
     if (name === 'home') fitVerse();
+    remember(isBack || fresh);
   }
+  // The home version (C.web) is on phones and computers that have a Back button (or swipe) of their own.
+  // Each page is remembered in the browser's history, so Back goes to the page before instead of leaving.
+  function remember(same) {
+    if (!C.web) return;
+    try { history[same ? 'replaceState' : 'pushState']({ mw: { at: current, stack: stack } }, ''); } catch (e) { }
+  }
+  function recall(st) { // show a remembered page again; false if there isn't one
+    var w = st && st.mw, at = w && w.at;
+    if (!at || !screens[at.name] || at.name === 'staff' || at.name === 'check') return false;
+    stack = Array.isArray(w.stack) ? w.stack.slice() : [];
+    go(at.name, at.param, true);
+    return true;
+  }
+  if (C.web) window.addEventListener('popstate', function (e) { if (!recall(e.state)) go('home', undefined, true); });
   // a long verse gets a little smaller so the home screen still fits on one page
   function fitVerse() {
     var v = $('.home .verse'), h = $('.home'), hero = $('.hero');
@@ -270,7 +285,10 @@
   // is the page just behind this one the kids' game? (a child who left it to meet a missionary gets a big
   // "Back to the game" button on that page)
   function fromGame() { var p = stack[stack.length - 1]; return !!p && p.name === 'kids' && !!current && current.name !== 'kids'; }
-  function back() { var p = stack.pop(); if (p) go(p.name, p.param, true); else go('home'); }
+  function back() {
+    if (C.web && stack.length && history.state && history.state.mw) { history.back(); return; } // the page before is the one behind it in the browser's history
+    var p = stack.pop(); if (p) go(p.name, p.param, true); else go('home');
+  }
 
   var screens = {}, mounts = {};
 
@@ -589,8 +607,15 @@
       svg.setAttribute('viewBox', vb.x + ' ' + vb.y + ' ' + vb.w + ' ' + vb.h);
       var u = vb.w / size().w; // map units per screen pixel
       // keep pins a constant size on screen, a little bigger on larger displays
-      var s = u * Math.max(1, Math.min(size().w, size().h) / 900);
+      var phone = Math.min(size().w, size().h) < 500; // pins are a little smaller on a phone, where the whole map is small
+      var s = u * (phone ? 0.8 : Math.max(1, Math.min(size().w, size().h) / 900));
       var at = spread(s);
+      // the home label sits left of the star; near the left edge there's no room, so it goes above instead (on a phone, above the pins crowded round it)
+      var star = pinsG.querySelector('.homepin'), lab = star && star.querySelector('text');
+      if (lab) {
+        var tight = (+star.getAttribute('data-x') - vb.x) / s < 25 + lab.getComputedTextLength();
+        lab.setAttribute('x', tight ? 0 : -15); lab.setAttribute('y', tight ? (phone ? -48 : -20) : 5); lab.setAttribute('text-anchor', tight ? 'middle' : 'end');
+      }
       marks.forEach(function (el, i) { el.setAttribute('transform', 'translate(' + at[i][0] + ' ' + at[i][1] + ') scale(' + s + ')'); });
     }
     // Pins close together (or on the home star) would sit on top of each other until someone zooms in, so one
@@ -775,6 +800,14 @@
   // never the made-up samples (sample: true)
   // the state (or country) a place is in: "Lakeside, Montana" and "Across Montana" are both in Montana
   function stateOf(m) { return String(m.type === 'us' ? String(m.city || '').split(',').pop().replace(/^\s*across\s+/i, '') : m.country || '').trim().toLowerCase(); }
+  // does one of these two serve all over an area the other's town is in? ("Across Montana" and Lakeside, or
+  // "Across rural America" and any U.S. town) Then neither is a wrong answer for the other.
+  function overlaps(a, b) {
+    if (!a.wide && !b.wide) return false;
+    if (stateOf(a) === stateOf(b)) return true;
+    var all = function (m) { return m.wide && m.type === 'us' && /\b(america|u\.?s\.?a?\.?|united states|nation(wide)?|country)(?=\W|$)/i.test(String(m.city || '')); };
+    return a.type === 'us' && b.type === 'us' && (all(a) || all(b));
+  }
   function kidPool() { return people.filter(function (m) { return onMap(m) && !m.sample && shortPlace(m); }); }
   // the wrong answers, without blanks, repeats, or a copy of the right answer
   function kidWrong(q) {
@@ -799,8 +832,7 @@
     var nWhere = Math.min(pool.length, Math.max(ROUND / 2, ROUND - quiz.length));
     pool.slice(0, nWhere).forEach(function (m) {
       var right = shortPlace(m), others = {};
-      // someone who serves across a whole state also serves in every town there, so neither is a wrong answer for the other
-      pool.forEach(function (x) { if (shortPlace(x) !== right && !((m.wide || x.wide) && stateOf(x) === stateOf(m))) others[shortPlace(x)] = 1; });
+      pool.forEach(function (x) { if (shortPlace(x) !== right && !overlaps(m, x)) others[shortPlace(x)] = 1; });
       FILLER.forEach(function (f) { if (f !== right) others[f] = 1; });
       qs.push({ type: 'where', m: m, right: right, choices: shuffle([right].concat(shuffle(Object.keys(others)).slice(0, 2))) });
     });
@@ -1654,7 +1686,7 @@
   });
   document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   document.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+  if (!C.web) document.addEventListener('gesturestart', function (e) { e.preventDefault(); }); // at home, people may pinch to zoom
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-view],[data-go],[data-m],[data-act],[data-kl],[data-score-del],[data-filter],[data-pray],[data-kid],[data-key],[data-field],[data-pin-digit],[data-note-done],[data-note-del]');
@@ -1727,7 +1759,7 @@
       strip.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back to the ' + esc(C.name || 'church') + ' website</span>';
       document.getElementById('app').insertBefore(strip, document.getElementById('app').firstChild);
     }
-    go('home');
+    if (!recall(history.state)) go('home'); // a refresh stays on the same page
   }
   else if (!C.name || /[?&]attract=0/.test(location.search)) { go('home'); poke(); } else { showAttract(); poke(); }
   started = true;
