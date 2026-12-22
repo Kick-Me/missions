@@ -132,7 +132,7 @@
   function card(m) {
     var v = visitInfo(m);
     return '<button class="card" data-m="' + esc(m.id) + '">' + avatar(m) + '<div><h3>' + esc(m.name) + '</h3><div class="where">' + esc(where(m)) +
-      '</div><div class="what">' + esc(m.ministry) + '</div>' + (v ? '<div class="tag">' + esc(visitLine(v)) + '</div>' : '') + '</div></button>';
+      '</div>' + (m.ministry ? '<div class="what">' + esc(m.ministry) + '</div>' : '') + (v ? '<div class="tag">' + esc(visitLine(v)) + '</div>' : '') + '</div></button>';
   }
   // the home version (C.web) is already on a phone or computer, so it gives a button to the page instead of a QR code
   function webBtn(url, label, sameSite) { return '<a class="btn gold" href="' + esc(url) + '" target="' + (sameSite ? '_top' : '_blank') + '" rel="noopener">' + esc(label) + '</a>'; }
@@ -404,7 +404,7 @@
       (C.web ? '' : '<button class="btn" data-go="note" data-param="' + esc(m.id) + '">Send them a note</button>') +   // the home version (web) has no notes
       '<button class="btn" data-go="give">Give through ' + esc(C.name || 'our church') + '</button>' +
       (linkQr && C.web ? webBtn(m.link, 'Get their newsletter') : linkQr ? '<div class="sideqr">' + linkQr + '<div><p><b>Stay connected.</b><br>Scan with your phone camera to get their newsletter.</p>' + (prettyUrl(m.link).length <= 48 ? '<p class="url muted">' + esc(prettyUrl(m.link)) + '</p>' : '') + '</div></div>' : '') +
-      '</div><div><div class="eyebrow">' + esc(m.ministry) + '</div><h2>' + esc(m.name) + '</h2><div class="where">' + esc(where(m)) + '</div>' +
+      '</div><div>' + (m.ministry ? '<div class="eyebrow">' + esc(m.ministry) + '</div>' : '') + '<h2>' + esc(m.name) + '</h2><div class="where">' + esc(where(m)) + '</div>' +
       '<div class="facts">' + facts.map(function (f) { return '<span class="fact">' + esc(f) + '</span>'; }).join('') + '</div>' +
       '<p class="bio">' + esc(m.bio) + '</p>' +
       (ups.length ? '<div class="panel update"><div class="eyebrow">Latest update \u00b7 ' + esc(longDate(ups[0].date)) + '</div><h3>' + esc(ups[0].title) + '</h3>' + photoStrip(ups[0], 'uphotos', 3) + paras(ups[0]) +
@@ -774,7 +774,7 @@
     if (!m) return '<div class="screen"><p>Not found.</p></div>';
     return '<div class="screen cardwrap"><div class="pcardbig">' +
       (C.logoOnLight || C.logo ? '<img class="pc-logo" src="' + esc(C.logoOnLight || C.logo) + '" alt="" onerror="this.remove()">' : '') +
-      '<div class="pc-head">' + avatar(m) + '<div><div class="pc-eyebrow">Pray this week for</div><h2>' + esc(m.name) + '</h2><div class="pc-where">' + esc(where(m)) + '</div><div class="pc-what">' + esc(m.ministry) + '</div></div></div>' +
+      '<div class="pc-head">' + avatar(m) + '<div><div class="pc-eyebrow">Pray this week for</div><h2>' + esc(m.name) + '</h2><div class="pc-where">' + esc(where(m)) + '</div>' + (m.ministry ? '<div class="pc-what">' + esc(m.ministry) + '</div>' : '') + '</div></div>' +
       '<ul>' + prayPoints(m).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul></div>' +
       '<p class="cardhint">' + icon('camera') + 'Take a picture of this card with your phone, and pray for them this week.</p></div>';
   };
@@ -888,7 +888,7 @@
     if (kid.done) {
       if (q.type === 'where') {
         return '<div class="screen">' + thermometer() + '<div class="kids"><div class="kq">' + avatar(q.m) + '<div class="yes">You found them!</div><h2>' + esc(q.m.name) + '</h2><p class="big">' + esc(q.right) + '</p>' + prog + '</div>' +
-          '<div>' + miniMap(q.m) + '<div class="panel kpray"><div class="eyebrow">What they do</div><p>' + esc(q.m.ministry) + '</p><div class="eyebrow" style="margin-top:1rem">Let’s pray</div><p>“Dear Jesus, please be with ' + esc(q.m.name) + '. Keep them safe and help people hear about You. Amen.”</p></div>' +
+          '<div>' + miniMap(q.m) + '<div class="panel kpray">' + (q.m.ministry ? '<div class="eyebrow">What they do</div><p>' + esc(q.m.ministry) + '</p>' : '') + '<div class="eyebrow" style="margin-top:1rem">Let’s pray</div><p>“Dear Jesus, please be with ' + esc(q.m.name) + '. Keep them safe and help people hear about You. Amen.”</p></div>' +
           '<div class="row">' + next + '<button class="btn" data-m="' + esc(q.m.id) + '">Meet them</button></div></div></div></div>';
       }
       return '<div class="screen">' + thermometer() + '<div class="kids"><div class="kq">' + kidMascot('big') + '<div class="yes">That’s right!</div><h2>' + esc(q.q.q) + '</h2>' + prog + '</div>' +
