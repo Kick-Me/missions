@@ -1,6 +1,41 @@
 window.MISSIONS_UPDATES = {
-  "generated": "2026-12-19",
+  "generated": "2026-12-23",
   "updates": [
+    {
+      "id": "pays-2026-12-23",
+      "missionary": "pays",
+      "date": "2026-12-23",
+      "title": "Merry Christmas from the Pays",
+      "body": [
+        "Todd and Sierra have found that nothing happens apart from prayer. A missionary couple of more than 20 years now prays with them weekly over the reservation, and after Thanksgiving they started a Tuesday lunchtime prayer meeting for their church. At the first one, a woman shared through tears how God spoke to her through the scripture Sierra read.",
+        "Their school of ministry, NINSOM, welcomed its first student from outside their church this fall, a leader at a local Native church in Browning. In January they will host a potential student from the Fort Peck Reservation, who would be their first student from another reservation."
+      ],
+      "prayer": [
+        "A good visit with the potential student from Fort Peck in January",
+        "Open doors for relationships in Browning",
+        "To hear the Lord clearly as they discern what ministry can look like there"
+      ],
+      "letter": [
+        "# Communal Prayer",
+        "One of God’s greatest gifts to us has been rubbing shoulders with people of prayer. Over the years, we have come to know that nothing happens apart from prayer. A few months ago, a missionary couple of over 20 years joined Sierra and me weekly to pray over our reservation. The fellowship of fellow ministers in prayer has been inspiring and encouraging to us!",
+        "On another note, we have recently started a weekly prayer meeting for our local church during lunchtime on Tuesdays. We launched it after Thanksgiving and the meetings so far have been more powerful than I expected! At our first meeting, after Sierra shared a word over the mic, one woman got up and through tears began to share how God spoke to her through that scripture! We believe change will come to our rez through corporate prayer!",
+        "# New Partnerships",
+        "We are celebrating two huge wins as we finish the year out with the school of ministry. In September, we had our first student join the school who isn’t a part of our church. He is one of the leaders at a local Native church in Browning who wanted to be better equipped to minister right where he is at. It’s been so encouraging to see NINSOM impact more than just our local church. The second milestone is that we are hosting a potential student in January who is from the Fort Peck Reservation. If he chooses to join NINSOM, he will be our first student from another rez! We are thanking God for how he is growing this ministry at His pace.",
+        "# Thank You!",
+        "We hope all of you are having a wonderful holiday season! It is hard to describe how honored and thankful we are for all of you who pray and give so we can follow the call God has put on our lives. As this year comes to a close, we are overwhelmed by your support for yet another year of ministry. From the bottom of our hearts, thank you!! Your love, friendship, and prayers mean the world to us.",
+        "Todd, Sierra, & Silas"
+      ],
+      "photos": [
+        {
+          "src": "photos/updates/pays-2026-12-23-1.jpg",
+          "caption": ""
+        },
+        {
+          "src": "photos/updates/pays-2026-12-23-2.jpg",
+          "caption": ""
+        }
+      ]
+    },
     {
       "id": "erickson-2026-12-19",
       "missionary": "erickson",

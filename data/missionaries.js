@@ -429,6 +429,34 @@ window.MISSIONS_DATA = {
       "sensitive": false,
       "visitDate": "",
       "visitNote": ""
+    },
+    {
+      "id": "pays",
+      "name": "Todd & Sierra Pays",
+      "type": "us",
+      "organization": "",
+      "region": "U.S. Missions",
+      "country": "United States",
+      "city": "Browning, Montana",
+      "lat": 48.5569,
+      "lon": -113.0134,
+      "timezone": "",
+      "photo": "photos/pays.jpg",
+      "video": "",
+      "ministry": "Prayer and training Native leaders in Browning, Montana",
+      "since": 0,
+      "bio": "Todd and Sierra serve on the reservation in Browning, Montana, with their son Silas. Through their local church and its school of ministry, NINSOM, they are equipping Native believers to minister right where they live. This fall NINSOM welcomed its first student from outside their church, a leader at a local Native church in Browning, and in January they're hosting a potential student from the Fort Peck Reservation. They also lead a weekly lunchtime prayer meeting for their church and pray weekly over the reservation with a missionary couple of more than 20 years, believing change will come through prayer.",
+      "prayer": [
+        "A good visit with the potential student from Fort Peck in January",
+        "Open doors for relationships in Browning",
+        "To hear the Lord clearly as they discern what ministry can look like there"
+      ],
+      "birthdays": [],
+      "link": "",
+      "emails": [],
+      "sensitive": false,
+      "visitDate": "",
+      "visitNote": ""
     }
   ],
   "programs": [
