@@ -2,6 +2,28 @@ window.MISSIONS_UPDATES = {
   "generated": "2026-12-23",
   "updates": [
     {
+      "id": "pallant-2026-12-23",
+      "missionary": "pallant",
+      "date": "2026-12-23",
+      "title": "A Warm Christmas on Bonaire",
+      "body": [
+        "Christmas on Bonaire comes in 86-degree weather, but Mark and Maggy say they celebrate a lot like we do: with a birthday party for Jesus. The girls decorated the tree and love the lights around the house.",
+        "Their youth group baked more than 500 cookies and delivered them in 90 boxes to elderly people in nursing homes.",
+        "While practicing Christmas Eve songs with the children, Mark recorded them in the TWR studio as a family keepsake, which they shared with their supporters."
+      ],
+      "prayer": [],
+      "letter": [
+        "Dear friends and family,",
+        "Christmas is here and we celebrate the birthday of our LORD JESUS CHRIST! Many people ask us how we actually celebrate Christmas in 86°F (30°C) weather. Honestly, it’s not much different from how you celebrate. We’re throwing a birthday party! The children had a wonderful time decorating the artificial tree and are delighted by all the lights around the house. Jamie even turned her socks into mittens and built a snowman out of her pillows. And despite the heat, we’ve been baking cookies. Our youth group baked over 500 of them, which we then delivered in 90 boxes to elderly people in nursing homes.",
+        "While I was practicing songs for Christmas Eve with the children, I had the idea to record them in the studio as a keepsake. It turned out to be a bit more challenging than I’d anticipated, but it was a lot of fun!",
+        "We wish you a blessed Christmas and God’s blessings for the year 2027. Thank you for being a part of our lives!",
+        "Please let us know how we can pray for you!",
+        "With warm greetings and gratitude,",
+        "Mark, Maggy, Jamie, Joanne, and Destiny"
+      ],
+      "photos": []
+    },
+    {
       "id": "pays-2026-12-23",
       "missionary": "pays",
       "date": "2026-12-23",
